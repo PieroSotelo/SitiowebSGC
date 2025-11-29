@@ -1,0 +1,4 @@
+# En este IP se encontrara el proyecto desarrollado con HTML, CSS, JS, PYTHON y FLASK.
+
+En esta aplicación web se implementara un sistema de sistema de gestión de contactos, 
+donde los usuarios podrán agregar, ver, actualizar y eliminar contactos de una lista.

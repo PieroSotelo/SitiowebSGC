@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Contacto</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+  {% include 'navbar.html' %}
+
+  <div class="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow">
+
+      <h2 class="text-2xl font-bold mb-4">Editar Contacto</h2>
+
+      <form method="POST">
+
+          <label class="block mb-2">Nombre:</label>
+          <input name="name" value="{{ contacto[1] }}" class="w-full px-3 py-2 border rounded mb-4">
+
+          <label class="block mb-2">Correo:</label>
+          <input type="email" name="email" value="{{ contacto[2] }}" class="w-full px-3 py-2 border rounded mb-4">
+
+          <label class="block mb-2">Teléfono:</label>
+          <input name="phone" value="{{ contacto[3] }}" class="w-full px-3 py-2 border rounded mb-4">
+
+          <label class="block mb-2">Servicio:</label>
+          <select name="service" class="w-full px-3 py-2 border rounded mb-6">
+              <option value="compra_producto"   {% if contacto[4]=='compra_producto' %}selected{% endif %}>Compra</option>
+              <option value="cotizacion"        {% if contacto[4]=='cotizacion' %}selected{% endif %}>Cotización</option>
+              <option value="soporte"           {% if contacto[4]=='soporte' %}selected{% endif %}>Soporte</option>
+              <option value="mantenimiento"     {% if contacto[4]=='mantenimiento' %}selected{% endif %}>Mantenimiento</option>
+              <option value="instalacion"       {% if contacto[4]=='instalacion' %}selected{% endif %}>Instalación</option>
+              <option value="informacion"       {% if contacto[4]=='informacion' %}selected{% endif %}>Información</option>
+          </select>
+
+          <div class="flex justify-between">
+              <a href="/contactos" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                  Cancelar
+              </a>
+
+              <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                  Guardar Cambios
+              </button>
+          </div>
+
+      </form>
+
+  </div>
+
+</body>
+</html>

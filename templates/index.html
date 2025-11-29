@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Leads</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modoresponsive.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Registro de Leads - Sistema de Gestión de Contactos</h1>
+    <p>Captura y gestiona nuevos clientes potenciales</p>
+</header>
+
+<section class="hero">
+    <img src="https://images.pexels.com/photos/3183171/pexels-photo-3183171.jpeg" alt="Networking">
+    <img src="https://images.pexels.com/photos/1181343/pexels-photo-1181343.jpeg" alt="Gestión de clientes">
+    <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg" alt="Ventas">
+</section>
+
+<div class="form-container">
+    <h2>Registrar Nuevo Lead</h2>
+
+    <form action="/" method="POST">
+
+        <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Correo Electrónico (único)</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Teléfono</label>
+            <input type="text" name="phone" required>
+        </div>
+
+        <div class="form-group">
+            <label>Interés / Servicio Solicitado</label>
+            <select name="service" required>
+                <option value="">Seleccionar...</option>
+                <option value="Consultoría TI">Consultoría TI</option>
+                <option value="Gestión de Clientes (CRM)">Gestión de Clientes (CRM)</option>
+                <option value="Marketing Digital">Marketing Digital</option>
+                <option value="Desarrollo Web">Desarrollo Web</option>
+                <option value="Automatización Empresarial">Automatización Empresarial</option>
+            </select>
+        </div>
+
+        <input type="hidden" name="fecha_registro" id="fecha">
+
+        <button type="submit">Guardar Lead</button>
+    </form>
+</div>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

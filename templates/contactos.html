@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos Registrados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modoresponsive.css') }}">
+</head>
+<body class="bg-gray-100">
+
+
+    {% include 'navbar.html' %}
+
+    <div class="max-w-4xl mx-auto mt-10">
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="mb-4">
+            {% for category, message in messages %}
+              <div class="p-3 rounded text-white 
+                  {% if category == 'success' %} bg-green-500 
+                  {% elif category == 'error' %} bg-red-500 
+                  {% else %} bg-gray-500 {% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% endwith %}
+
+
+        <div class="flex justify-between mb-4">
+            <a href="/" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                Agregar contacto
+            </a>
+
+
+            <a href="{{ url_for('contactos') }}" 
+               class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">
+                Actualizar lista
+            </a>
+        </div>
+
+
+        <div class="bg-white shadow rounded p-4">
+            <h2 class="text-2xl font-bold mb-4">Lista de Contactos</h2>
+
+            <table class="min-w-full border">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-3 py-2">ID</th>
+                        <th class="border px-3 py-2">Nombre</th>
+                        <th class="border px-3 py-2">Correo</th>
+                        <th class="border px-3 py-2">Teléfono</th>
+                        <th class="border px-3 py-2">Servicio</th>
+                        <th class="border px-3 py-2">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in contactos %}
+                    <tr>
+                        <td class="border px-3 py-2">{{ c[0] }}</td>
+                        <td class="border px-3 py-2">{{ c[1] }}</td>
+                        <td class="border px-3 py-2">{{ c[2] }}</td>
+                        <td class="border px-3 py-2">{{ c[3] }}</td>
+                        <td class="border px-3 py-2">{{ c[4] }}</td>
+
+                        <td class="border px-3 py-2 flex gap-2">
+                            <a href="{{ url_for('editar', id=c[0]) }}" 
+                               class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">
+                                Editar
+                            </a>
+
+                            <a href="{{ url_for('eliminar', id=c[0]) }}" 
+                               class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                               onclick="return confirm('¿Seguro que deseas eliminar este contacto?');">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

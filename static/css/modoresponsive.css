@@ -1,0 +1,134 @@
+/* ---------- ESTILOS BASE ---------- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f7fa;
+}
+
+/* ---------- HEADER ---------- */
+header {
+    text-align: center;
+    padding: 20px 10px;
+    background: #1e3a8a;
+    color: white;
+}
+
+header h1 {
+    font-size: 2rem;
+}
+
+/* ---------- HERO (CARRUSEL SIMPLE) ---------- */
+.hero {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.hero img {
+    width: 33%;
+    border-radius: 10px;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.hero img:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- FORMULARIO ---------- */
+.form-container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00000022;
+}
+
+.form-container h2 {
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+
+/* ────────────────────────────────────────────── */
+/*                RESPONSIVE                      */
+/* ────────────────────────────────────────────── */
+
+/* Smartphones (pantallas pequeñas) */
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 180px;
+    }
+
+    .form-container {
+        width: 92%;
+        padding: 20px;
+    }
+}
+
+/* Tablets */
+@media (min-width: 600px) and (max-width: 1024px) {
+    .hero img {
+        width: 48%;
+    }
+
+    .form-container {
+        max-width: 600px;
+    }
+}
+
+/* Pantallas grandes */
+@media (min-width: 1200px) {
+    .hero img {
+        height: 260px;
+    }
+}
